@@ -1,0 +1,875 @@
+:root {
+  --bg-page: #0F172A;
+  --panel-bg: #FFFFFF;
+  --text-primary: #1E293B;
+  --text-muted: #64748B;
+  --scratch-orange: #FF7A00;
+  --scratch-orange-light: #FFF4E5;
+  --promo-red: #FF3B30;
+  --promo-red-light: #FFEBEA;
+  --promo-blue: #0284C7;
+  --promo-blue-light: #E0F2FE;
+  --gold: #D97706;
+  --gold-light: #FEF3C7;
+  --border-color: #E2E8F0;
+  --font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  direction: rtl;
+  min-height: 100vh;
+}
+
+/* Action Bar */
+.action-bar {
+  position: sticky;
+  top: 0;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 28px;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.action-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.action-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #94A3B8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.2s;
+}
+
+.back-link:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.back-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.brochure-title h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.badge-print {
+  display: inline-block;
+  background: rgba(2, 132, 199, 0.2);
+  color: #38BDF8;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--scratch-orange), var(--promo-red));
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(255, 122, 0, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 122, 0, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Brochure Viewport */
+.brochure-viewport {
+  padding: 30px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.sheet-label {
+  color: #94A3B8;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* A4 Sheet Dimensions: 297mm x 210mm in Landscape */
+.brochure-sheet {
+  width: 1122px; /* standard 96dpi representation of A4 297mm */
+  min-height: 793px; /* standard 96dpi representation of A4 210mm */
+  background: var(--panel-bg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  page-break-after: always;
+}
+
+/* Tri-Fold 3-column Grid */
+.trifold-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 100%;
+  height: 793px;
+  direction: rtl;
+}
+
+/* Panel Styles */
+.panel {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-left: 1px dashed rgba(0, 0, 0, 0.12); /* Fold line simulation */
+  overflow: hidden;
+}
+
+.panel:last-child {
+  border-left: none;
+}
+
+/* Panel Headers & Badges */
+.panel-header {
+  margin-bottom: 16px;
+}
+
+.sub-badge {
+  display: inline-block;
+  background: var(--promo-blue-light);
+  color: var(--promo-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.sub-badge.gold {
+  background: var(--gold-light);
+  color: var(--gold);
+}
+
+.panel-header h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.panel-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* Flap Panel (Why Coding?) */
+.panel-flap {
+  background: #FCFDFE;
+}
+
+.quote-card {
+  background: var(--scratch-orange-light);
+  border-right: 4px solid var(--scratch-orange);
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.quote-card p {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9A3412;
+  line-height: 1.4;
+}
+
+/* Outer Spread Photo Card */
+.outer-photo-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 2px solid var(--promo-blue);
+  margin-bottom: 12px;
+  background: #0F172A;
+  text-align: center;
+}
+
+.outer-photo-img {
+  width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  background: #0B0F19;
+}
+
+.outer-photo-caption {
+  background: var(--promo-blue);
+  color: #FFFFFF;
+  padding: 3px 8px;
+  font-size: 0.70rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.feat-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.feat-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.feat-item strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.feat-item p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.panel-note {
+  margin-top: auto;
+  background: var(--promo-blue-light);
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--promo-blue);
+}
+
+/* Back Panel (Contact & Registration) */
+.panel-back {
+  background: #F8FAFC;
+  text-align: center;
+}
+
+.school-seal {
+  margin-bottom: 16px;
+}
+
+.seal-mascot {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 8px;
+  display: block;
+}
+
+.seal-titles h3 {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--scratch-orange);
+}
+
+.seal-titles p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.registration-box {
+  background: var(--promo-red-light);
+  border: 1px dashed var(--promo-red);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.reg-badge {
+  display: inline-block;
+  background: var(--promo-red);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.registration-box h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #991B1B;
+}
+
+.registration-box p {
+  font-size: 0.78rem;
+  color: #B91C1C;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.contact-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.c-ico {
+  font-size: 1.2rem;
+}
+
+.c-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.c-num {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--scratch-orange);
+  font-family: monospace;
+}
+
+.c-val {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.panel-footer-seal {
+  margin-top: auto;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Front Cover Panel */
+.panel-front {
+  background: linear-gradient(160deg, #FFFFFF 0%, #FFF7ED 50%, #EFF6FF 100%);
+  text-align: center;
+  justify-content: space-between;
+  border-right: 3px solid var(--scratch-orange);
+}
+
+.brand-top {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.school-flag {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.course-flag {
+  font-size: 0.78rem;
+  color: var(--promo-blue);
+  font-weight: 700;
+}
+
+.front-cover-photo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 290px;
+  margin: 12px auto 14px;
+  border-radius: 16px;
+  overflow: visible;
+  box-shadow: 0 10px 25px rgba(255, 122, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 3px solid #FFFFFF;
+  background: #FFF7ED;
+}
+
+.front-cover-photo-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 13px;
+  display: block;
+}
+
+.front-photo-overlay-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+  color: #FBBF24;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.front-photo-mascot-sticker {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 62px;
+  height: 62px;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
+  z-index: 4;
+  transform: rotate(-8deg);
+  transition: transform 0.2s ease;
+}
+
+.front-photo-mascot-sticker:hover {
+  transform: rotate(0deg) scale(1.1);
+}
+
+.course-super {
+  display: inline-block;
+  background: var(--scratch-orange);
+  color: white;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.course-title {
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #0F172A;
+  margin-bottom: 6px;
+}
+
+.course-title span {
+  color: var(--promo-blue);
+}
+
+.front-slogan {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--scratch-orange);
+}
+
+.front-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.h-badge {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+.front-bottom-call {
+  background: var(--scratch-orange);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.call-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.phones-tag {
+  font-size: 1rem;
+  font-weight: 900;
+  font-family: monospace;
+}
+
+/* ==================================== */
+/* INNER SPREAD STYLES                  */
+/* ==================================== */
+.panel-learn {
+  background: #FCFDFE;
+}
+
+.skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-card {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: #FFFFFF;
+}
+
+.sc-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.skill-card h4 {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.skill-card p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.sc-1 { border-right: 3px solid #FF9F0A; }
+.sc-2 { border-right: 3px solid #30D158; }
+.sc-3 { border-right: 3px solid #0A84FF; }
+.sc-4 { border-right: 3px solid #BF5AF2; }
+
+/* Timeline Panel */
+.panel-roadmap {
+  background: #F8FAFC;
+}
+
+.timeline-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px;
+  position: relative;
+}
+
+.step-num {
+  display: inline-block;
+  background: var(--promo-blue);
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.step-card h4 {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.step-card ul {
+  padding-right: 18px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Graduation Panel (Highlight Feature) */
+.panel-graduation {
+  background: linear-gradient(160deg, #FFFBEB 0%, #FEF3C7 40%, #FFFFFF 100%);
+  border-right: 3px solid var(--gold);
+  justify-content: space-between;
+}
+
+.grad-crown {
+  display: inline-block;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: white;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin: 0 auto 10px;
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.grad-main-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #78350F;
+  line-height: 1.3;
+}
+
+.grad-main-title span {
+  color: var(--scratch-orange);
+  font-size: 1.05rem;
+}
+
+/* Embedded Real Classroom Photo - Full Uncropped View */
+.grad-photo-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(120, 53, 15, 0.16);
+  border: 2px solid #F59E0B;
+  margin-bottom: 8px;
+  background: #0F172A;
+  text-align: center;
+}
+
+.grad-photo-img {
+  width: 100%;
+  height: auto;
+  max-height: 155px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  background: #0B0F19;
+  transition: transform 0.3s ease;
+}
+
+.grad-photo-card:hover .grad-photo-img {
+  transform: scale(1.02);
+}
+
+.grad-photo-caption {
+  background: rgba(120, 53, 15, 0.94);
+  color: #FEF3C7;
+  padding: 3px 8px;
+  font-size: 0.70rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Official Cat - Scaled Down to Fit Perfectly */
+.official-cat {
+  max-width: 115px;
+  max-height: 115px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(255, 122, 0, 0.4));
+  animation: catHover 3s ease-in-out infinite;
+}
+
+@keyframes catHover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.grad-hero-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.12);
+  margin-bottom: 10px;
+}
+
+.grad-quote {
+  font-size: 0.82rem;
+  color: #92400E;
+  line-height: 1.5;
+}
+
+.grad-quote strong {
+  color: var(--scratch-orange);
+  font-size: 0.92rem;
+}
+
+.grad-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.g-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.g-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.g-item strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #78350F;
+}
+
+.g-item p {
+  font-size: 0.78rem;
+  color: #92400E;
+  line-height: 1.4;
+}
+
+.grad-footer-invite {
+  background: #78350F;
+  color: #FEF3C7;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.grad-footer-invite strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #FFFFFF;
+}
+
+.grad-footer-invite p {
+  font-size: 0.76rem;
+  color: #FDE68A;
+  margin-top: 2px;
+}
+
+/* ==================================== */
+/* PRINT STYLES (A4 Landscape Print)    */
+/* ==================================== */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .brochure-viewport {
+    padding: 0;
+    gap: 0;
+  }
+
+  .brochure-sheet {
+    width: 297mm;
+    height: 210mm;
+    min-height: 210mm;
+    max-height: 210mm;
+    box-shadow: none;
+    border-radius: 0;
+    page-break-after: always;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  .trifold-grid {
+    height: 210mm;
+  }
+
+  .panel {
+    border-left: 1px dashed #CBD5E1;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

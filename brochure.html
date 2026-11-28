@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مطوية أولياء الأمور - دورة سكراتش للصغار | مدرسة النور</title>
+  <meta name="description"
+    content="مطوية تعريفية رسمية موجهة لأولياء الأمور لدورة البرمجة بسكراتش للأطفال في مدرسة النور مع خطة الأشهر وحفل التخرج النهائي">
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="brochure.css">
+</head>
+
+<body>
+  <!-- Action Bar (Hidden on Print) -->
+  <aside class="no-print action-bar">
+    <div class="action-container">
+      <div class="action-info">
+        <a href="index.html" class="back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span>العودة إلى استوديو الفيديو</span>
+        </a>
+        <div class="brochure-title">
+          <h2>مطوية دورة سكراتش للأولياء • مدرسة النور</h2>
+          <span class="badge-print">جاهزة للطباعة مقاس A4 (وجهان)</span>
+        </div>
+      </div>
+      <div class="action-buttons">
+        <button id="toggleFaceBtn" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span id="faceBtnText">عرض الوجه الداخلي (البرنامج وحفل التخرج)</span>
+        </button>
+        <button onclick="window.print()" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>طباعة المطوية / حفظ كـ PDF</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Brochure Viewport -->
+  <main class="brochure-viewport">
+
+    <!-- ========================================== -->
+    <!-- الوجه الخارجي (OUTER SIDE - TRI-FOLD)      -->
+    <!-- ========================================== -->
+    <div class="brochure-sheet" id="outerSheet">
+      <div class="sheet-label no-print">الوجه الخارجي (Outer Spread) - غلاف المطوية ومعلومات الاتصال</div>
+      <div class="trifold-grid">
+
+        <!-- الطية 1 (الداخلية عند الفتح): رسالة للأولياء -->
+        <article class="panel panel-flap">
+          <header class="panel-header">
+            <span class="sub-badge">رسالة إلى الأولياء</span>
+            <h3>لماذا البرمجة لطفلك؟</h3>
+          </header>
+
+          <div class="quote-card">
+            <p>«المشكلة ليست في الشاشة، بل في طريقة استخدامها.. من لاعب مستهلك إلى مبرمج مبدع!»</p>
+          </div>
+
+
+          <p class="panel-desc">
+            يقضي أطفالنا ساعات طويلة أمام الشاشات دون فائدة. في <strong>مدرسة النور</strong>، نوجه هذا الشغف نحو بناء
+            التفكير المنطقي في بيئة تربوية ملهمة.
+          </p>
+
+          <div class="features-list">
+            <div class="feat-item">
+              <span class="feat-icon">🛡️</span>
+              <div>
+                <strong>بيئة آمنة ومحفزة:</strong>
+                <p>إشراف تربوي وتقني مع متابعة فردية لكل طالب وقاعات مجهزة بأحدث الحواسيب.</p>
+              </div>
+            </div>
+            <div class="feat-item">
+              <span class="feat-icon">⚡</span>
+              <div>
+                <strong>تطبيق عملي 100%:</strong>
+                <p>يتعلم الطفل بالبرمجة والتجربة المباشرة؛ كل جلسة تنتهي بإنجاز ولعبة ملموسة.</p>
+              </div>
+            </div>
+            <div class="feat-item">
+              <span class="feat-icon">🧠</span>
+              <div>
+                <strong>بناء الشخصية والتفكير التحليلي:</strong>
+                <p>تعزيز الصبر، الثقة بالنفس، وحل المشكلات بطريقة منهجية خطوة بخطوة.</p>
+              </div>
+            </div>
+            <div class="feat-item">
+              <span class="feat-icon">🚀</span>
+              <div>
+                <strong>استثمار واعد في المستقبل:</strong>
+                <p>تحويل وقت الشاشات من استهلاك سلبي إلى إبداع رقمي قيّم يواكب العصر الحديث.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-note">
+            <span>✨ استثمر في عقل طفلك ومهارات مستقبله اليوم!</span>
+          </div>
+        </article>
+
+        <!-- الطية 2 (الظهر الخلفي): معلومات الاتصال والتسجيل -->
+        <article class="panel panel-back">
+          <div class="school-seal">
+            <img src="assets/scratch_cat_transparent.png" alt="Scratch Mascot" class="seal-mascot">
+            <div class="seal-titles">
+              <h3>مدرسة النور</h3>
+              <p>حيث يبدع أطفالنا ونصنع المستقبل</p>
+            </div>
+          </div>
+
+          <div class="registration-box">
+            <div class="reg-badge">🔥 المقاعد محدودة جدًا</div>
+            <h4>سارعوا بتسجيل أطفالكم</h4>
+            <p>لضمان المتابعة الفردية، عدد المقاعد محدد في كل فوج تدريبي.</p>
+          </div>
+
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="c-ico">📞</span>
+              <div class="c-info">
+                <span class="c-lbl">أرقام التواصل والتسجيل المباشر:</span>
+                <span class="c-num">0699686648</span>
+                <span class="c-num">0699702242</span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="c-ico">📍</span>
+              <div class="c-info">
+                <span class="c-lbl">المقر:</span>
+                <span class="c-val">مدرسة النور - قاعة الإعلام الآلي والتكنولوجيا الحديثة</span>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="c-ico">🎂</span>
+              <div class="c-info">
+                <span class="c-lbl">الفئة المستهدفة:</span>
+                <span class="c-val">الأطفال والناشئة من 7 إلى 14 سنة</span>
+              </div>
+            </div>
+          </div>
+
+          <footer class="panel-footer-seal">
+            <p>مرخصة ومطابقة للمعايير التربوية والتعليمية الحديثة</p>
+          </footer>
+        </article>
+
+        <!-- الطية 3 (الغلاف الخارجي الرئيسي): Front Cover -->
+        <article class="panel panel-front">
+          <div class="front-brand">
+            <div class="brand-top">
+              <span class="school-flag">🏫 مدرسة النور الرائدة</span>
+              <span class="course-flag">قسم التكنولوجيا والابتكار الرقمي</span>
+            </div>
+            <div class="front-cover-photo-wrap">
+              <img src="assets/brochure_cover_front.jpg" alt="دورة سكراتش للصغار - مدرسة النور"
+                class="front-cover-photo-img">
+
+              <div class="front-photo-overlay-badge">
+                <span>🌟 جيل يصنع التكنولوجيا</span>
+              </div>
+            </div>
+            <div class="front-titles">
+              <span class="course-super">دورة البرمجة التفاعلية</span>
+              <h1 class="course-title">سـكـراتـش<br><span>للصغار</span></h1>
+              <p class="front-slogan">«من لاعبٍ للألعاب… إلى صانعٍ لها!»</p>
+            </div>
+          </div>
+
+          <div class="front-highlights">
+            <span class="h-badge">💡 تفكير منطقي</span>
+            <span class="h-badge">🎮 صناعة الألعاب</span>
+            <span class="h-badge">🎓 حفل تخرج بحضوركم</span>
+          </div>
+
+          <div class="front-bottom-call">
+            <div class="call-text">المقاعد محدودة • احجز مكان طفلك الآن</div>
+            <div class="phones-tag">0699686648 - 0699702242</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- الوجه الداخلي (INNER SPREAD - 3 PANELS)    -->
+    <!-- ========================================== -->
+    <div class="brochure-sheet" id="innerSheet">
+      <div class="sheet-label no-print">الوجه الداخلي (Inner Spread) - محتوى الدورة، خطة الأشهر، وحفل التخرج الختامي
+      </div>
+      <div class="trifold-grid">
+
+        <!-- لوحة 1: ماذا يتعلم طفلك؟ -->
+        <article class="panel panel-learn">
+          <header class="panel-header">
+            <span class="sub-badge">المهارات المكتسبة</span>
+            <h3>ماذا يتعلم طفلك في الدورة؟</h3>
+          </header>
+
+          <p class="panel-desc">
+            تعتمد لغة <strong>Scratch</strong> (المطورة في جامعة MIT) على كتل الأوامر البصرية الجذابة التي تزيل تعقيد
+            كتابة الأكواد، وتركز على بناء العقلية المنطقية:
+          </p>
+
+          <div class="skills-grid">
+            <div class="skill-card sc-1">
+              <div class="sc-icon">💡</div>
+              <div>
+                <h4>تنمية التفكير المنطقي</h4>
+                <p>فهم تسلسل الأوامر، الحلقات التكرارية، والشروط البرمجية بطريقة ملموسة.</p>
+              </div>
+            </div>
+
+            <div class="skill-card sc-2">
+              <div class="sc-icon">🧠</div>
+              <div>
+                <h4>حل المشكلات (Problem Solving)</h4>
+                <p>تفكيك المعضلات الكبيرة إلى خطوات برمجية صغيرة وتصحيح الأخطاء (Debugging).</p>
+              </div>
+            </div>
+
+            <div class="skill-card sc-3">
+              <div class="sc-icon">🎮</div>
+              <div>
+                <h4>ابتكار الألعاب التفاعلية</h4>
+                <p>تصميم ألعاب ثنائية الأبعاد، رسم الشخصيات، التحكم بحركة الأبطال والسكور.</p>
+              </div>
+            </div>
+
+            <div class="skill-card sc-4">
+              <div class="sc-icon">✨</div>
+              <div>
+                <h4>إطلاق الخيال والإبداع</h4>
+                <p>دمج المؤثرات الصوتية والرسوم الحركية وصناعة القصص الرقمية الهادفة.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- لوحة 2: مسار وخطة الأشهر -->
+        <article class="panel panel-roadmap">
+          <header class="panel-header">
+            <span class="sub-badge">المنهاج التدريبي الموزع</span>
+            <h3>مسار الدورة عبر الأشهر</h3>
+          </header>
+
+          <div class="timeline-steps">
+            <!-- الشهر الأول -->
+            <div class="step-card">
+              <div class="step-num">الشهر 1</div>
+              <div class="step-body">
+                <h4>الانطلاقة وصناعة القصص</h4>
+                <ul>
+                  <li>التعرف على بيئة سكراتش وواجهة الأوامر</li>
+                  <li>تحريك الكائنات وبرمجة الأصوات والخلفيات</li>
+                  <li>بناء أول مشهد كرتوني متحرك من تصميم الطفل</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- الشهر الثاني -->
+            <div class="step-card">
+              <div class="step-num">الشهر 2</div>
+              <div class="step-body">
+                <h4>برمجة الألعاب والمستويات</h4>
+                <ul>
+                  <li>المتغيرات (Variables) وحساب النقاط (Score)</li>
+                  <li>التحكم باللمس واستشعار الاصطدام (Sensing)</li>
+                  <li>برمجة ألعاب المتاهة وتفادي العقبات ومطاردة الأهداف</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- الشهر الثالث -->
+            <div class="step-card">
+              <div class="step-num">الشهر 3</div>
+              <div class="step-body">
+                <h4>مشروع التخرج المتقدم</h4>
+                <ul>
+                  <li>اختيار كل طالب لفكرة لعبته أو مشروعه الخاص</li>
+                  <li>تطبيق مفاهيم التفكير النقدي وتطوير المستويات</li>
+                  <li>تصميم واجهة اللعبة، شاشات البداية والنهاية</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- لوحة 3 (الحدث الأبرز): حفل التخرج بحضور الأولياء -->
+        <article class="panel panel-graduation">
+          <div class="grad-crown">🎓 حدث الختام الاستثنائي 🌟</div>
+
+          <header class="panel-header text-center">
+            <span class="sub-badge gold">تتويج الأبطال الصغار</span>
+            <h3 class="grad-main-title">حفل التخرج وعرض المشاريع<br><span>بحضور أولياء الأمور الكرام</span></h3>
+          </header>
+
+          <!-- Embedded Real Classroom Photo -->
+          <div class="grad-photo-card">
+            <img src="assets/al_nour_classroom_parents.jpg" alt="حفل عرض مشاريع سكراتش بمدرسة النور بحضور الأولياء"
+              class="grad-photo-img">
+            <div class="grad-photo-caption">
+              <span>📸 قاعة الإعلام الآلي بمدرسة النور: فرحة واعتزاز الوالدين بإنجاز طفلهم</span>
+            </div>
+          </div>
+
+          <div class="grad-hero-box">
+            <p class="grad-quote">
+              «تخيّل لحظة يقف فيها طفلك بكل ثقة واعتزاز ليقول لك أمام الجميع:<br>
+              <strong>هذه لعبتي التي برمجتها بنفسي!</strong>»
+            </p>
+          </div>
+
+          <div class="grad-features">
+            <div class="g-item">
+              <span class="g-icon">🎤</span>
+              <div>
+                <strong>معرض المشاريع الحي:</strong>
+                <p>كل طفل يعرض لعبته على الشاشة الكبيرة ويشرح كوده أمام والديه.</p>
+              </div>
+            </div>
+
+            <div class="g-item">
+              <span class="g-icon">📜</span>
+              <div>
+                <strong>شهادات تخرج معتمدة:</strong>
+                <p>تسليم شهادات إنجاز رسمية موثقة تخلد تميز طفلكم البرمجي.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grad-footer-invite">
+            <strong>دعوة خاصة للأم والأب:</strong>
+            <p>حضوركم هو الدعم الأكبر.. كونوا معه في يوم تتويجه صانعاً للمستقبل!</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const toggleFaceBtn = document.getElementById("toggleFaceBtn");
+    const faceBtnText = document.getElementById("faceBtnText");
+    const outerSheet = document.getElementById("outerSheet");
+    const innerSheet = document.getElementById("innerSheet");
+    let showingOuter = true;
+
+    // By default on screen show both or toggle smoothly
+    toggleFaceBtn.addEventListener("click", () => {
+      showingOuter = !showingOuter;
+      if (showingOuter) {
+        outerSheet.scrollIntoView({ behavior: 'smooth' });
+        faceBtnText.textContent = "عرض الوجه الداخلي (البرنامج وحفل التخرج)";
+      } else {
+        innerSheet.scrollIntoView({ behavior: 'smooth' });
+        faceBtnText.textContent = "عرض الوجه الخارجي (الغلاف والاتصال)";
+      }
+    });
+  </script>
+</body>
+
+</html>

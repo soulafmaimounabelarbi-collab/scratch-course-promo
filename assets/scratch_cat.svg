@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <filter id="cat-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <radialGradient id="cat-body-grad" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFBD33"/>
+      <stop offset="70%" stop-color="#FF8C00"/>
+      <stop offset="100%" stop-color="#E66A00"/>
+    </radialGradient>
+  </defs>
+
+  <g filter="url(#cat-shadow)">
+    <!-- Tail -->
+    <path d="M 45 130 C 20 120, 10 90, 25 70 C 35 55, 50 65, 45 80 C 40 95, 55 110, 75 125 Z" fill="#FF8C00" stroke="#D95F02" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Left Arm -->
+    <path d="M 65 115 C 45 105, 30 115, 40 130 C 50 140, 68 135, 75 125 Z" fill="#FF8C00" stroke="#D95F02" stroke-width="2.5"/>
+
+    <!-- Right Arm (Waving) -->
+    <path d="M 130 110 C 155 90, 175 95, 170 115 C 165 128, 145 125, 130 125 Z" fill="#FF8C00" stroke="#D95F02" stroke-width="2.5"/>
+
+    <!-- Feet -->
+    <ellipse cx="75" cy="170" rx="18" ry="10" fill="#FF8C00" stroke="#D95F02" stroke-width="2.5"/>
+    <ellipse cx="125" cy="170" rx="18" ry="10" fill="#FF8C00" stroke="#D95F02" stroke-width="2.5"/>
+
+    <!-- Body -->
+    <ellipse cx="100" cy="135" rx="36" ry="34" fill="url(#cat-body-grad)" stroke="#D95F02" stroke-width="3"/>
+    <!-- White Belly -->
+    <ellipse cx="100" cy="140" rx="22" ry="20" fill="#FFFFFF"/>
+
+    <!-- Left Ear -->
+    <polygon points="60,65 50,15 95,45" fill="#FF8C00" stroke="#D95F02" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="63,58 56,26 88,44" fill="#FFFFFF"/>
+
+    <!-- Right Ear -->
+    <polygon points="140,65 150,15 105,45" fill="#FF8C00" stroke="#D95F02" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="137,58 144,26 112,44" fill="#FFFFFF"/>
+
+    <!-- Head -->
+    <ellipse cx="100" cy="72" rx="46" ry="40" fill="url(#cat-body-grad)" stroke="#D95F02" stroke-width="3"/>
+
+    <!-- White Snout / Cheeks -->
+    <path d="M 75 72 C 60 75, 60 95, 80 95 C 90 95, 95 90, 100 85 C 105 90, 110 95, 120 95 C 140 95, 140 75, 125 72 C 115 70, 85 70, 75 72 Z" fill="#FFFFFF"/>
+
+    <!-- Nose -->
+    <polygon points="96,75 104,75 100,81" fill="#4A4A4A"/>
+
+    <!-- Mouth -->
+    <path d="M 88 84 Q 100 96 112 84" fill="none" stroke="#222222" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Whiskers Left -->
+    <line x1="50" y1="75" x2="25" y2="70" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+    <line x1="50" y1="82" x2="25" y2="85" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Whiskers Right -->
+    <line x1="150" y1="75" x2="175" y2="70" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+    <line x1="150" y1="82" x2="175" y2="85" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Big Cute Eyes -->
+    <ellipse cx="80" cy="58" rx="10" ry="14" fill="#FFFFFF" stroke="#333" stroke-width="1.5"/>
+    <ellipse cx="120" cy="58" rx="10" ry="14" fill="#FFFFFF" stroke="#333" stroke-width="1.5"/>
+
+    <!-- Pupils -->
+    <ellipse cx="82" cy="59" rx="5" ry="8" fill="#1A1A1A"/>
+    <ellipse cx="118" cy="59" rx="5" ry="8" fill="#1A1A1A"/>
+
+    <!-- Eye Glint Highlights -->
+    <circle cx="80" cy="55" r="2.5" fill="#FFFFFF"/>
+    <circle cx="116" cy="55" r="2.5" fill="#FFFFFF"/>
+  </g>
+</svg>

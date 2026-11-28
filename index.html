@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فيديو إعلان دورة سكراتش للصغار - مدرسة النور (55 ثانية)</title>
+  <meta name="description" content="فيديو إعلاني احترافي فائق الدقة لدورة سكراتش للصغار في مدرسة النور - مدة 55 ثانية مع تعليق صوتي ومؤثرات بصرية وصوتية متزامنة">
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="assets/scratch_cat_transparent.png" alt="Scratch Cat" class="cat-icon-mini">
+        </div>
+        <div class="brand-info">
+          <h1>دورة سكراتش للصغار <span>• مدرسة النور</span></h1>
+          <p class="tagline">الفيديو الإعلاني المتزامن بالكامل مع الصوت • لا تبديل للمشهد حتى اكتمال الجملة</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="scratch_promo_al_nour.mp4" download="دورة_سكراتش_مدرسة_النور.mp4" class="btn btn-export" title="تحميل ملف الفيديو الحقيقي MP4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>تحميل فيديو MP4 الجاهز (Full HD)</span>
+        </a>
+        <a href="brochure.html" class="btn btn-secondary" title="عرض وتحميل مطوية الأولياء">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>مطوية الأولياء (A4)</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <!-- Video Stage Container -->
+      <div class="stage-wrapper">
+        <div class="video-monitor" id="videoMonitor">
+          <!-- Main Canvas for dynamic 60fps rendering & recording -->
+          <canvas id="videoCanvas" width="1920" height="1080"></canvas>
+
+          <!-- Interactive Scratch Tool Bar (Floating on Monitor) -->
+          <div class="scratch-canvas-toolbar" id="scratchToolbar">
+            <button class="s-tool-btn green-flag" id="greenFlagBtn" title="تشغيل كود سكراتش التفاعلي">
+              <span class="flag-icon">⚑</span>
+              <span>تشغيل الكود</span>
+            </button>
+            <button class="s-tool-btn red-stop" id="redStopBtn" title="إيقاف الحركة">
+              <span class="stop-icon">🛑</span>
+            </button>
+            <div class="scratch-score-pill">
+              <span>النقاط التفاعلية:</span>
+              <strong id="interactiveScoreDisplay">1,250</strong>
+            </div>
+            <button class="s-tool-btn mode-toggle" id="gameModeToggleBtn" title="تبديل وضع اللعب بالأسهم">
+              <span>🎮 تحكّم بالأسهم والماوس</span>
+            </button>
+          </div>
+
+          <!-- Big Play Overlay on First Interaction -->
+          <div class="play-overlay" id="playOverlay">
+            <button class="big-play-btn" id="bigPlayBtn" aria-label="تشغيل الفيديو">
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <p class="overlay-text">انقر لتشغيل الفيديو التفاعلي مع الصوت النقي المتقن</p>
+            <span class="overlay-badge">نطق لغوي سليم • الأرقام بارزة بصرياً • تفاعل بالماوس والأسهم</span>
+          </div>
+
+          <!-- Interactive Action Tooltip -->
+          <div class="interactive-hint" id="interactiveHint">
+            <span>✨ حرّك الماوس للتأثيرات، وانقر على الشاشة أو زر العلم الأخضر للتحكم التفاعلي!</span>
+          </div>
+
+          <!-- Live Recording Indicator -->
+          <div class="recording-badge" id="recordingBadge" style="display: none;">
+            <span class="rec-dot"></span>
+            <span id="recStatusText">جارٍ تسجيل الفيديو وتصديره...</span>
+            <span id="recProgress" class="rec-time">00:00</span>
+          </div>
+
+          <!-- Current Scene Watermark badge -->
+          <div class="scene-live-tag" id="sceneLiveTag">
+            <span class="dot"></span>
+            <span id="sceneTagText">المشهد ١: الصدمة (0-3 ث)</span>
+          </div>
+        </div>
+
+        <!-- Video Player Controls -->
+        <div class="player-controls">
+          <!-- Timeline & Progress Slider -->
+          <div class="timeline-container">
+            <div class="timeline-track" id="timelineTrack">
+              <div class="timeline-buffer"></div>
+              <div class="timeline-progress" id="timelineProgress"></div>
+              <div class="timeline-scrubber" id="timelineScrubber"></div>
+              <!-- 6 Scene Markers along the 55s timeline -->
+              <div class="scene-markers">
+                <span class="marker" style="left: 0%;" data-time="0" title="١. الصدمة (0s)"></span>
+                <span class="marker" style="left: 5.45%;" data-time="3" title="٢. نقطة الألم (3s)"></span>
+                <span class="marker" style="left: 18.18%;" data-time="10" title="٣. التحول (10s)"></span>
+                <span class="marker" style="left: 32.72%;" data-time="18" title="٤. ماذا يتعلم طفلك؟ (18s)"></span>
+                <span class="marker" style="left: 58.18%;" data-time="32" title="٥. مدرسة النور (32s)"></span>
+                <span class="marker" style="left: 80.00%;" data-time="44" title="٦. دعوة للتسجيل (44s)"></span>
+              </div>
+            </div>
+            <div class="time-display">
+              <span id="currentTimeDisplay">00:00</span>
+              <span>/</span>
+              <span id="totalTimeDisplay">00:55</span>
+            </div>
+          </div>
+
+          <!-- Bottom Control Bar -->
+          <div class="control-bar">
+            <div class="ctrl-left">
+              <button id="playPauseBtn" class="ctrl-btn main-ctrl" title="تشغيل / إيقاف مؤقت">
+                <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display: none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <button id="replayBtn" class="ctrl-btn" title="إعادة تشغيل من البداية">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+              </button>
+
+              <!-- Volume Control -->
+              <div class="volume-box">
+                <button id="muteBtn" class="ctrl-btn" title="كتم / تفعيل الصوت">
+                  <svg id="volHighIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <svg id="volMuteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1" title="مستوى الصوت">
+              </div>
+
+              <!-- Narration & BGM Toggles -->
+              <label class="audio-toggle-label" title="تفعيل التعليق الصوتي">
+                <input type="checkbox" id="voiceToggle" checked>
+                <span>التعليق الصوتي</span>
+              </label>
+              <label class="audio-toggle-label" title="تفعيل المؤثرات والموسيقى">
+                <input type="checkbox" id="sfxToggle" checked>
+                <span>الموسيقى والمؤثرات</span>
+              </label>
+            </div>
+
+            <div class="ctrl-right">
+              <!-- Aspect Ratio Toggle -->
+              <div class="aspect-selector">
+                <button class="aspect-btn active" data-aspect="16-9" id="aspect169Btn">عرض أفقي 16:9</button>
+                <button class="aspect-btn" data-aspect="9-16" id="aspect916Btn">ريلز عمودي 9:16</button>
+              </div>
+
+              <!-- Fullscreen Button -->
+              <button id="fullscreenBtn" class="ctrl-btn" title="ملء الشاشة">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene Quick Navigation Bar -->
+        <div class="scenes-nav-bar">
+          <div class="scenes-nav-title">الانتقال السريع للمشاهد:</div>
+          <div class="scenes-chips">
+            <button class="scene-chip active" data-scene="0" data-time="0">
+              <span class="chip-num">١</span>
+              <span class="chip-name">الصدمة (0–3 ث)</span>
+            </button>
+            <button class="scene-chip" data-scene="1" data-time="3">
+              <span class="chip-num">٢</span>
+              <span class="chip-name">نقطة الألم (3–10 ث)</span>
+            </button>
+            <button class="scene-chip" data-scene="2" data-time="10">
+              <span class="chip-num">٣</span>
+              <span class="chip-name">التحول (10–18 ث)</span>
+            </button>
+            <button class="scene-chip" data-scene="3" data-time="18">
+              <span class="chip-num">٤</span>
+              <span class="chip-name">ماذا يتعلم طفلك؟ (18–32 ث)</span>
+            </button>
+            <button class="scene-chip" data-scene="4" data-time="32">
+              <span class="chip-num">٥</span>
+              <span class="chip-name">مدرسة النور (32–44 ث)</span>
+            </button>
+            <button class="scene-chip" data-scene="5" data-time="44">
+              <span class="chip-num">٦</span>
+              <span class="chip-name">دعوة للتسجيل (44–55 ث)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Storyboard, Script & Details -->
+      <aside class="sidebar-details">
+        <div class="script-card">
+          <div class="card-header">
+            <h3>سيناريو الإعلان المعتمد</h3>
+            <span class="badge-time">55 ثانية</span>
+          </div>
+
+          <div class="scene-detail-box" id="activeSceneDetails">
+            <div class="scene-badge" id="detailSceneBadge">المشهد ١: الصدمة (0–3 ث)</div>
+            <div class="detail-row">
+              <strong>👁 المرئي:</strong>
+              <p id="detailVisual">وجه طفل مضاء بوهج الشاشة في غرفة معتمة، وعدّاد رقمي يشير إلى «5 ساعات».</p>
+            </div>
+            <div class="detail-row">
+              <strong>🎙 التعليق الصوتي:</strong>
+              <p id="detailAudio" class="quote-text">«طفلك يقضي ٥ ساعات أمام الشاشة… فماذا يخرج بعدها؟»</p>
+            </div>
+            <div class="detail-row">
+              <strong>🔊 المؤثرات:</strong>
+              <p id="detailSfx">نبضة منخفضة ثم صمت مفاجئ.</p>
+            </div>
+            <div class="detail-row">
+              <strong>📺 على الشاشة:</strong>
+              <p id="detailOnScreen" class="highlight-text">«٥ ساعات.. وماذا بعد؟»</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- School & Contact Info Box -->
+        <div class="contact-card">
+          <h4>بيانات مدرسة النور والتسجيل</h4>
+          <div class="contact-item">
+            <span class="c-icon">🏫</span>
+            <div>
+              <div class="c-title">المؤسسة التعليمية</div>
+              <div class="c-val">مدرسة النور - دورة سكراتش للصغار</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">📞</span>
+            <div>
+              <div class="c-title">أرقام التواصل والتسجيل المباشر</div>
+              <div class="c-val numbers">
+                <a href="tel:0699686648">0699686648</a>
+                <span class="sep">•</span>
+                <a href="tel:0699702242">0699702242</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="c-icon">🎨</span>
+            <div>
+              <div class="c-title">الهوية البصرية المعتمدة</div>
+              <div class="c-colors">
+                <span class="c-swatch" style="background: #FF7A00;" title="البرتقالي الأساسي"></span>
+                <span class="c-swatch" style="background: #FF3B30;" title="الأحمر الحماسي"></span>
+                <span class="c-swatch" style="background: #00B4D8;" title="الأزرق الفاتح"></span>
+                <span class="c-label">قطة سكراتش المرافقة</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer-action">
+            <button id="downloadImagesZipBtn" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              <span>تحميل صور المشاهد الست بجودة 4K</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Audio Elements for 6 Scene Narrations -->
+  <audio id="audioScene1" preload="auto" src="assets/audio/scene1.mp3"></audio>
+  <audio id="audioScene2" preload="auto" src="assets/audio/scene2.mp3"></audio>
+  <audio id="audioScene3" preload="auto" src="assets/audio/scene3.mp3"></audio>
+  <audio id="audioScene4" preload="auto" src="assets/audio/scene4.mp3"></audio>
+  <audio id="audioScene5" preload="auto" src="assets/audio/scene5.mp3"></audio>
+  <audio id="audioScene6" preload="auto" src="assets/audio/scene6.mp3"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
